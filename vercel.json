@@ -9,18 +9,13 @@
             "src": "package.json",
             "use": "@vercel/static-build",
             "config": {
-                "distDir": "public/build"
+                "distDir": "public"
             }
         }
     ],
     "routes": [
         {
-            "src": "/build/(.*)",
-            "dest": "/public/build/$1"
-        },
-        {
-            "src": "/(images|storage|favicon\\.ico|robots\\.txt)(.*)",
-            "dest": "/public/$1$2"
+            "handle": "filesystem"
         },
         {
             "src": "/(.*)",
