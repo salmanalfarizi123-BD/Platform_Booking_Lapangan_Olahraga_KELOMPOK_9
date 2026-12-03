@@ -1,23 +1,22 @@
 {
     "version": 2,
-    "outputDirectory": "public",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.8.0"
         }
     },
-    "rewrites": [
+    "routes": [
         {
-            "source": "/build/(.*)",
-            "destination": "/build/$1"
+            "src": "/build/(.*)",
+            "dest": "/public/build/$1"
         },
         {
-            "source": "/(images|storage|favicon\\.ico|robots\\.txt)(.*)",
-            "destination": "/$1$2"
+            "src": "/(images|storage|favicon\\.ico|robots\\.txt)(.*)",
+            "dest": "/public/$1$2"
         },
         {
-            "source": "/(.*)",
-            "destination": "/api/index.php"
+            "src": "/(.*)",
+            "dest": "/api/index.php"
         }
     ]
 }
