@@ -4,7 +4,9 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
-if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
+$onVercel = getenv('VERCEL') || isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']);
+
+if ($onVercel) {
     $tmpStorage = '/tmp/storage';
     foreach ([
         $tmpStorage,
@@ -28,13 +30,14 @@ $app = Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*'); // <-- BARIS BARU
         // Webhook Midtrans dikecualikan dari proteksi request forgery langsung di definisi route-nya.
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();
 
-if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
+if ($onVercel) {
     $app->useStoragePath('/tmp/storage');
 }
 
