@@ -39,13 +39,15 @@ return [
         ],
 
         'public' => [
-            'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
-            'visibility' => 'public',
-            'throw' => false,
-            'report' => false,
-        ],
+    'driver' => 'local',
+    'root' => getenv('VERCEL') ? public_path('images') : storage_path('app/public'),
+    'url' => getenv('VERCEL')
+        ? rtrim(env('APP_URL', 'http://localhost'), '/').'/images'
+        : rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+    'visibility' => 'public',
+    'throw' => false,
+    'report' => false,
+],
 
         's3' => [
             'driver' => 's3',
