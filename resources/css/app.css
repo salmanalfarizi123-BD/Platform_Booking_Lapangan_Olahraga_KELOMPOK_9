@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * Palet: netral slate + satu warna merek hijau (hijau = "tersedia").
+ * Nama skala `turf-*` dipertahankan agar view lama tidak perlu diubah; nilainya sekarang emerald.
+ */
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-surface: #ffffff;
+    --color-turf-50: #ecfdf5;
+    --color-turf-100: #d1fae5;
+    --color-turf-200: #a7f3d0;
+    --color-turf-500: #10b981;
+    --color-turf-600: #059669;
+    --color-turf-700: #047857;
+    --color-turf-800: #065f46;
+    --color-turf-900: #064e3b;
+    --color-turf-950: #022c22;
+
+    --color-court: #059669;
+    --color-ink: #0f172a;
+    --color-chalk: #f8fafc;
+    --color-line: #e2e8f0;
+    --color-shuttle: #fbbf24;
+    --color-signal: #f97316;
+    --color-signal-dark: #c2410c;
+    --color-sun: #f59e0b;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-chalk font-sans text-ink antialiased; }
+    h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; }
+    [x-cloak] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--color-court); outline-offset: 2px; }
+
+    .dark {
+    color-scheme: dark;
+    --color-chalk: #0b1220;     /* latar halaman */
+    --color-surface: #111b2e;   /* kartu, input, header */
+    --color-ink: #e2e8f0;       /* teks utama */
+    --color-line: #1e293b;      /* garis/border */
+
+    /* skala slate dibalik supaya text-slate-500/600 tetap terbaca */
+    --color-slate-50: #1e293b;
+    --color-slate-100: #1e293b;
+    --color-slate-200: #334155;
+    --color-slate-300: #475569;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #94a3b8;
+    --color-slate-600: #cbd5e1;
+    --color-slate-700: #e2e8f0;
+
+    /* latar hijau muda jadi hijau tua */
+    --color-turf-50: #052e25;
+    --color-turf-100: #064e3b;
+}
+}
+
+@layer components {
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-primary { @apply bg-ink text-chalk hover:bg-slate-700; }
+    .btn-signal { @apply bg-court text-white shadow-sm shadow-emerald-900/10 hover:bg-turf-700; }
+    .btn-ghost { @apply border border-line bg-white text-ink hover:bg-slate-50; }
+    .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+    .btn-sm { @apply px-3 py-1.5 text-xs; }
+    .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-court focus:ring-4 focus:ring-court/10 focus:outline-none; }
+    .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+    .hint { @apply mt-1 text-xs text-slate-500; }
+    .field-error { @apply mt-1 text-xs text-red-600; }
+    .card { @apply rounded-2xl border border-line bg-white shadow-sm; }
+    .panel-ink { @apply rounded-2xl border border-line bg-white shadow-xl shadow-slate-900/5; }
+    .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+    .th { @apply px-4 py-3 text-left text-xs font-semibold text-slate-500; }
+    .td { @apply px-4 py-3 text-sm; }
+    .link { @apply font-semibold text-court underline decoration-court/30 underline-offset-4 hover:decoration-court; }
+    .slot { @apply rounded-xl border px-2 py-2.5 text-center text-xs font-semibold transition; }
+}
+
+/* Mode gelap: semua latar putih berkode keras ikut jadi warna permukaan */
+.dark .bg-white:not(.force-light):not(.force-light *) {
+    background-color: var(--color-surface, #111b2e);
+}
+.dark .bg-white\/95:not(.force-light *) {
+    background-color: color-mix(in oklab, var(--color-surface, #111b2e) 95%, transparent);
+}
+.dark .bg-white\/85:not(.force-light *) {
+    background-color: color-mix(in oklab, var(--color-surface, #111b2e) 85%, transparent);
+}
+.dark .via-white {
+    --tw-gradient-via: var(--color-surface, #111b2e);
+}
+
+/* Mode gelap: komponen buatan sendiri & latar bg-ink */
+.dark .card,
+.dark .panel-ink,
+.dark .input,
+.dark .btn-ghost {
+    background-color: #111b2e;
+}
+.dark .bg-ink {
+    background-color: #020617;
+}

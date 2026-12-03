@@ -1,0 +1,38 @@
+# Tambahkan / ubah baris berikut di file .env
+
+APP_NAME=PlayField
+APP_LOCALE=id
+APP_TIMEZONE=Asia/Jakarta
+
+# Database (contoh MySQL; SQLite bawaan Laravel juga berfungsi untuk development)
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=playfield
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Development: sync = notifikasi langsung terkirim tanpa worker. Produksi: database/redis + worker.
+QUEUE_CONNECTION=sync
+# Development: email ditulis ke storage/logs/laravel.log. Produksi: isi SMTP asli (wajib, untuk verifikasi email)
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS=noreply@domainanda.com
+MAIL_FROM_NAME="${APP_NAME}"
+
+# Pembayaran: fake = simulasi, midtrans = Snap
+PAYMENT_DRIVER=fake
+MIDTRANS_SERVER_KEY=
+MIDTRANS_CLIENT_KEY=
+MIDTRANS_IS_PRODUCTION=false
+
+# Opsional
+BOOKING_HOLD_MINUTES=15
+PLATFORM_COMMISSION=10
+
+# Login Google (opsional, tombol baru muncul di produksi bila client id diisi)
+# Redirect URI yang harus didaftarkan: {APP_URL}/auth/google/callback
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# Opsional: foto asli lapangan dari Google Places (untuk venues:import --photos)
+GOOGLE_PLACES_KEY=
