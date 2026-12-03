@@ -15,7 +15,12 @@
     ],
     "routes": [
         {
-            "handle": "filesystem"
+            "src": "/(build|css|js|fonts|images)/(.*)",
+            "dest": "/$1/$2"
+        },
+        {
+            "src": "/(favicon\\.ico|favicon\\.svg|logo\\.svg|logo-original\\.png|robots\\.txt)",
+            "dest": "/$1"
         },
         {
             "src": "/(.*)",
