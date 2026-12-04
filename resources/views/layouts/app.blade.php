@@ -59,7 +59,7 @@
                 <a href="{{ route('login') }}" class="btn btn-ghost">Masuk</a>
                 <a href="{{ route('register') }}" class="btn btn-signal hidden sm:inline-flex">Daftar</a>
             @endauth
-            <button type="button" class="rounded-lg p-2 hover:bg-slate-100 md:hidden" localStorage.setItem ('filament:theme:mode', dark ? 'dark' : 'light')>
+            <button type="button" x-on:click="open = !open" class="rounded-lg p-2 hover:bg-slate-100 md:hidden" aria-label="Buka menu">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
         </div>
@@ -89,9 +89,9 @@
             <div>
                 <p class="font-semibold">Jelajahi</p>
                 <ul class="mt-3 space-y-2 text-white/70">
-                    <li><a class="hover:text-white" href="{{ route('venues.index', ['sport' => 'futsal']) }}">Lapangan futsal</a></li>
-                    <li><a class="hover:text-white" href="{{ route('venues.index', ['sport' => 'badminton']) }}">Lapangan badminton</a></li>
-                    <li><a class="hover:text-white" href="{{ route('register') }}">Daftarkan venue Anda</a></li>
+                    <li><a class="block py-1.5 hover:text-white" href="{{ route('venues.index', ['sport' => 'futsal']) }}">Lapangan futsal</a></li>
+                    <li><a class="block py-1.5 hover:text-white" href="{{ route('venues.index', ['sport' => 'badminton']) }}">Lapangan badminton</a></li>
+                    <li><a class="block py-1.5 hover:text-white" href="{{ route('register') }}">Daftarkan venue Anda</a></li>
                 </ul>
             </div>
             <div>
