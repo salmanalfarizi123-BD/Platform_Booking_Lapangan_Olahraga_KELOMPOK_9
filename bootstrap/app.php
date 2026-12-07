@@ -15,7 +15,8 @@ if ($onVercel) {
         $tmpStorage.'/framework/cache/data',
         $tmpStorage.'/framework/sessions',
         $tmpStorage.'/framework/views',
-        $tmpStorage.'/logs',
+        $tmpStorage.'/logs' ,
+        $tmpStorage.'/fonts',
     ] as $dir) {
         if (! is_dir($dir)) {
             mkdir($dir, 0777, true);
