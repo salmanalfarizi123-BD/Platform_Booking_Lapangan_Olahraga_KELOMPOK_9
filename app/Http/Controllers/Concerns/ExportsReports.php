@@ -9,8 +9,10 @@ trait ExportsReports
 {
     protected function exportReport(array $report, string $format, string $title)
     {
-        $filename = 'laporan-'.$report['from']->format('Y-m').($report['venueName'] ? '-'.\Illuminate\Support\Str::slug($report['venueName']) : '').($report['courtName'] ? '-'.\Illuminate\Support\Str::slug($report['courtName']) : '');
-
+       $filename = 'laporan-'.$report['from']->format('Y-m')
+    .(! empty($report['venueName']) ? '-'.\Illuminate\Support\Str::slug($report['venueName']) : '')
+    .(! empty($report['courtName']) ? '-'.\Illuminate\Support\Str::slug($report['courtName']) : '');
+    
         if ($format === 'pdf') {
             return Pdf::loadView('pdf.report', ['report' => $report, 'title' => $title])
                 ->setPaper('a4', 'landscape')
