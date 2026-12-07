@@ -9,7 +9,6 @@ class LogoutResponse implements LogoutResponseContract
 {
     public function toResponse($request): RedirectResponse
     {
-        // Ganti '/' menjadi '/login' jika ingin ke halaman login user biasa
-        return redirect('/');
+        return redirect()->route('login');
     }
 }
